@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Login Validation</title>
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #84c4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: #fff;
+      padding: 35px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 380px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      color: #007bff;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>User Login</h2>
+    <form id="userForm" action="task2.html" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter username">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password">
+
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-container">
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Enter confirm password">
+        <button type="button" class="toggle-btn" onclick="togglePassword()">👁️ </button>
+      </div>
+
+      <button type="submit">Submit</button> 
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('userForm');
+
+    form.addEventListener('submit', function(event) {
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (username === '' || email === '' || password === '' || confirmPassword === '') {
+        alert('All fields are required!');
+        event.preventDefault(); 
+      } else if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        event.preventDefault();
+      }
+    });
+
+    function togglePassword() {
+      const confirmInput = document.getElementById('confirmPassword');
+      const toggleBtn = document.querySelector('.toggle-btn');
+
+      if (confirmInput.type === 'password') {
+        confirmInput.type = 'text';
+        toggleBtn.textContent = '🚫 ';
+      } else {
+        confirmInput.type = 'password';
+        toggleBtn.textContent = '👁️ ';
+      }
+    }
+  </script>
+
+</body>
+
+</html>
+
